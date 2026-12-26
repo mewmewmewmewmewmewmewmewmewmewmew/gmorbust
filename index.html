@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gem Mint or Bust</title>
+<meta name="claude:search" content="Gem Mint or Bust is a giveaway and raffle picker played as a card-grading game. Enter a list of names and each one gets a grading line, where an inspector and a grader work through trading cards against a timer, hoping for gem mint tens; staff roll moods that change their speed. When grading closes, a claw machine picks one to three winners. Dark arcade look with gold accents, a cartoon crew and a marquee sign; a prize wheel mode is included too.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
@@ -149,6 +150,7 @@
   .ln-row::after,.gl-show::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0}
   .ln-row.qc-ok::after,.gl-show.qc-ok::after{background:linear-gradient(90deg,rgba(79,209,139,.5),rgba(79,209,139,.28));box-shadow:inset 0 0 0 2px rgba(79,209,139,.9);animation:rowflash .8s ease-out}
   .ln-row.qc-bad::after,.gl-show.qc-bad::after{background:linear-gradient(90deg,rgba(255,93,87,.28),rgba(255,93,87,.5));box-shadow:inset 0 0 0 2px rgba(255,93,87,.9);animation:rowflash .8s ease-out}
+  .ln-row.qc2::after,.gl-show.qc2::after{animation-name:rowflash2}   /* (every other flash uses the twin keyframes, so a new one restarts without making the page lay itself out) */
   .ln > *{position:absolute}
   .ln-name{left:12px;top:30px;width:96px;line-height:1.25}
   .ln-name b{display:block;font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -207,12 +209,14 @@
   .ln-door{left:642px;top:24px;width:56px;height:52px;z-index:11;display:grid;place-items:center;background:linear-gradient(90deg,#34343a,#24242a);transform-origin:100% 50%;transition:transform .4s ease}
   .ln-tally{font:400 26px/1 var(--display);font-weight:400;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(248,195,58,.4)}
   .ln-tally.bump{animation:bump .45s ease-out}
+  .ln-tally.bump2{animation:bump2 .45s ease-out}
   .ln-door.open{transform:scaleX(.08)}
   .ln-belt{left:166px;top:76px;width:474px;height:6px;z-index:4;background:repeating-linear-gradient(90deg,#3a3a40 0 10px,#26262b 10px 20px)}
   .ln-skirt{left:162px;top:82px;width:482px;height:8px;z-index:4;background:radial-gradient(circle at 10px 4px,#55555c 0 2px,#1c1c20 2.5px) 0 0/20px 8px,#1c1c20}
   .ln-pop{left:0;top:0;z-index:25;white-space:nowrap;padding:2px 7px;border-radius:999px;font:700 9px/1.3 var(--sans);letter-spacing:.06em;background:var(--bad);color:#fff;opacity:0;pointer-events:none}
   .ln-pop.gold{background:var(--gold);color:var(--gold-ink)}
   .ln-pop.go{animation:rise 1s ease-out}
+  .ln-pop.go.b{animation-name:rise2}
   .tool{left:0;top:0;z-index:17;will-change:transform}
   .shard{left:0;top:0;width:4px;height:6px;z-index:26;background:rgba(220,225,235,.85);clip-path:polygon(0 0,100% 30%,40% 100%)}
   /* the card, raw or slabbed */
@@ -350,7 +354,9 @@
   .gl-show-tag.down{color:var(--bad)}
   .gl-show-tag svg{width:.95em;height:.95em;vertical-align:-.12em;margin-right:2px}
   .gl-show.swap{animation:showin .35s ease-out}
+  .gl-show.swap2{animation:showin2 .35s ease-out}
   @keyframes showin{from{opacity:.25}to{opacity:1}}
+  @keyframes showin2{from{opacity:.25}to{opacity:1}}
   .gl.compact .ln-row{cursor:pointer}
   .ln-hl{left:16px;right:16px;top:-4px;bottom:-4px;z-index:21;display:none;pointer-events:none;border:3px solid var(--ok);border-radius:8px}
   .gl.compact .ln-row:hover,.gl.compact .ln-row.pinned{z-index:1}
@@ -428,7 +434,7 @@
   .claw.open .arm.r{transform:rotate(-34deg)}
 
   /* ---------- winner ---------- */
-  .winner{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(6,6,7,.72);backdrop-filter:blur(4px)}
+  .winner{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(6,6,7,.8)}   /* (a plain dark veil: a blur of the scene behind had to be redrawn on every frame of its animations) */
   .winner-box{width:min(440px,100%);text-align:center;padding:30px 24px 24px;border-radius:16px;background:var(--surface);border:1px solid var(--gold);box-shadow:0 30px 80px -20px rgba(248,195,58,.35);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
   .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .win-name{margin:10px 0 6px;font:400 clamp(40px,10vw,60px)/1 var(--display);color:var(--gold);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}
@@ -438,6 +444,7 @@
 
   @keyframes blink{50%{opacity:.25}}
   @keyframes rowflash{0%{opacity:0}12%{opacity:1}35%{opacity:.55}100%{opacity:0}}
+  @keyframes rowflash2{0%{opacity:0}12%{opacity:1}35%{opacity:.55}100%{opacity:0}}
   @keyframes slide{from{opacity:0;transform:translateY(-4px)}}
   @keyframes hop{50%{transform:translateY(-4px)}}
   @keyframes leg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
@@ -446,11 +453,13 @@
   @keyframes breathe{50%{transform:translateY(1.5px)}}
   @keyframes cheer{50%{transform:translateY(-6px)}}
   @keyframes rise{0%{opacity:0;translate:0 6px}15%{opacity:1;translate:0 0}75%{opacity:1}100%{opacity:0;translate:0 -12px}}
+  @keyframes rise2{0%{opacity:0;translate:0 6px}15%{opacity:1;translate:0 0}75%{opacity:1}100%{opacity:0;translate:0 -12px}}
   @keyframes mq-party{to{box-shadow:0 0 60px rgba(255,200,120,.75),inset 0 -8px 12px rgba(236,160,100,.16)}}
   @keyframes headno{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
   @keyframes headyes{50%{transform:translateY(-6px)}}
   @keyframes wink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
   @keyframes bump{40%{transform:scale(1.6)}}
+  @keyframes bump2{40%{transform:scale(1.6)}}
   @keyframes beltrun{to{background-position-x:20px}}
   @keyframes inlet{0%{box-shadow:0 0 0 0 rgba(255,236,170,.95)}100%{box-shadow:0 0 18px 12px rgba(255,236,170,0)}}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -490,16 +499,27 @@
   .led-marquee span{position:absolute;left:1px;top:0;white-space:nowrap;font:400 calc(var(--lh) * .6)/var(--lh) var(--display);letter-spacing:.5px;color:#ffd27a;text-shadow:0 0 4px rgba(255,200,110,.6)}
   .led-marquee span.run{animation:ledscroll var(--dur) linear infinite;will-change:transform}
   @keyframes ledscroll{to{transform:translateX(calc(-1 * var(--unit)))}}
-  .mc .msign{transform-box:fill-box;transform-origin:50% 100%}
-  .mc .msign.pulse{animation:signpulse .32s ease-out}
+  /* the sign on top of the machine is its own small layer over the machine's drawing (signHTML), so its pulse and its party
+     glow only move and fade that layer rather than redrawing the whole machine: the glow is a lit-up, glowing copy of the
+     sign fading in and out on top of it */
+  .fc-rig > .msign{z-index:5;pointer-events:none}
+  .msign svg{position:absolute;left:0;top:0;overflow:visible}
+  .msign .msign-glow{opacity:0;filter:brightness(1.18) drop-shadow(0 0 5px rgba(255,200,110,.7))}   /* (5px: the machine is drawn at half size) */
+  .msign.pulse{animation:signpulse .32s ease-out}
+  .msign.pulse2{animation:signpulse2 .32s ease-out}
   @keyframes signpulse{40%{transform:scale(1.04)}}
-  .mc .msign.party{animation:signparty .6s ease-in-out infinite alternate}
-  @keyframes signparty{to{transform:scale(1.03);filter:brightness(1.18) drop-shadow(0 0 10px rgba(255,200,110,.7))}}
+  @keyframes signpulse2{40%{transform:scale(1.04)}}
+  .msign.party{animation:signparty .6s ease-in-out infinite alternate}
+  .msign.party .msign-glow{animation:signglow .6s ease-in-out infinite alternate}
+  @keyframes signparty{to{transform:scale(1.03)}}
+  @keyframes signglow{to{opacity:1}}
   .rv{left:0;top:0;width:820px;height:470px;z-index:24;pointer-events:none}
   .rv svg{position:absolute;left:0;top:0;overflow:visible}
   .pl .headg{transform-box:fill-box;transform-origin:55% 95%}
   .pl .headg.yes{animation:plyes .32s ease-in-out 3}
+  .pl .headg.yes2{animation:plyes2 .32s ease-in-out 3}
   @keyframes plyes{50%{transform:rotate(6deg) translateY(4px)}}
+  @keyframes plyes2{50%{transform:rotate(6deg) translateY(4px)}}
   .pl .fx > g,.pl .fx-back > g{transform-box:fill-box;transform-origin:50% 50%}
   .pl .fx-anger{animation:fxpop .35s cubic-bezier(.2,1.7,.4,1) both,fxthrob .26s ease-in-out .35s 5 alternate,fxout .3s ease-in 1.9s forwards}
   .pl .fx-hit{animation:fxpop .22s cubic-bezier(.2,1.7,.4,1) both,fxout .3s ease-in .55s forwards}
@@ -509,7 +529,7 @@
   @keyframes fxdrip{to{transform:translateY(34px)}}
   @keyframes fxout{to{opacity:0}}
   .fc-odds li em{background:linear-gradient(180deg,#fbb65d,#f4904c);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-  @media (prefers-reduced-motion:reduce){ .pl .fx > g,.pl .fx-back > g,.mc .msign{animation:none} .led-marquee span.run{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .pl .fx > g,.pl .fx-back > g,.msign,.msign .msign-glow{animation:none} .led-marquee span.run{animation:none} }
   /* player icons: Pokémon menu sprites, scaled with hard pixels; official artwork on the showcase card */
   .lc-card{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 50%,#fff)}   /* the cards being graded: the player's colour as the border, a 50%-lighter tint of it inside */
   .lc.slabbed .lc-card .pka{margin:-1.5px;transform:scale(.857)}   /* the slab's window is 18px wide inside the border, so the 21px artwork shrinks to fit (the negative margin lets it centre in the window rather than hang off its right side) */
@@ -1042,16 +1062,20 @@
   }
   // scale for a W x H scene in a stage w wide; in full screen it fills the space under the controls
   const stageCard = $('.stage-card');
+  // (worked out once per task, so fitting the scene right after building it needn't stop to lay the page out again)
+  let fitBoxNow = null;
   function fitBox(){
-    if (!stageCard.classList.contains('is-fs')) return { cap: 1.15, room: Math.max(320, innerHeight - 110) };
+    if (fitBoxNow) return fitBoxNow;
+    queueMicrotask(() => { fitBoxNow = null; });
+    if (!stageCard.classList.contains('is-fs')) return fitBoxNow = { cap: 1.15, room: Math.max(320, innerHeight - 110) };
     const cs = getComputedStyle(stageCard);
-    return { cap: Infinity, room: Math.max(200, innerHeight - $('.stage-head').offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 10) };
+    return fitBoxNow = { cap: Infinity, room: Math.max(200, innerHeight - $('.stage-head').offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 10) };
   }
   const GL_PAD = 16;   // padding inside the grading box, in screen pixels
   function fitK(w, W, H, pad = 0){ const { cap, room } = fitBox(); return Math.min(cap, (w - 2 * pad - 2) / W, (room - 2 * pad) / H); }
   // how many columns of grading lines show every line as large as possible in the space available
-  function bestCols(n){
-    const w = stage.clientWidth || 720;
+  function bestCols(n, sw = stage.clientWidth){
+    const w = sw || 720;
     let cols = 1, best = 0;
     for (let c = 1; c <= 12; c++) {
       // how big the line itself is drawn (in columns it's at 3/4 size beside a big name)
@@ -1061,13 +1085,15 @@
     }
     return cols;
   }
-  function fitScene(wrap, scene, W, H, cam = 0, pad = 0){
+  // (w: the stage's width and bw: the frame's borders, when the caller knows them, so nothing has to be measured)
+  function fitScene(wrap, scene, W, H, cam = 0, pad = 0, w = stage.clientWidth, bw = wrap.offsetWidth - wrap.clientWidth){
     // the frame hugs the scene and sits centered in the stage
-    const k = fitK(stage.clientWidth, W, H, pad);
+    const k = fitK(w, W, H, pad);
     scene.style.transform = `scale(${k}) translateX(${-cam}px)`;
     scene.style.left = '0px';
-    wrap.style.width = (W * k + wrap.offsetWidth - wrap.clientWidth) + 'px'; wrap.style.marginInline = 'auto';
+    wrap.style.width = (W * k + bw) + 'px'; wrap.style.marginInline = 'auto';
     wrap.style.height = (H * k) + 'px';
+    return k;
   }
 
   const GL = { W: 720, HEAD: 60, LH: 90, C: { w: 694, h: 68, nx: 154, k: .75 }, SHOW: { h: 124, x: -93, y: 22, k: .88 }, BELT: 76, TRAY: 82, X: { tray: 140, inspect: 236, grade: 352, slab: 470, qc: 578, vault: 668 } };
@@ -1660,6 +1686,20 @@
 
   // the whole machine for a rig: back wall (with the loading hole), rail, balls, claw, chute glass, controls, LED.
   // The close-up adds its floor reflection; the copy over the grading floor has none
+  // the sign on top of the machine, as its own small layer exactly where it sits in the drawing (nothing drawn after it in
+  // the machine overlaps it), so its pulse and party glow don't redraw the whole machine. SIGN: its art's bounding box in
+  // the drawing's units. The glow is a second copy of it (lit up and glowing, in the CSS) that fades in and out on top
+  const SIGN = [218.79, 99.91, 292.15, 122.39];
+  function signHTML(mini){
+    // (the browser puts a drawing's corner on a whole pixel, so the machine's lands at its MX, MY rounded; this layer's corner
+    // is a whole pixel too, with its view of the drawing set to match, so the sign lands exactly where it was)
+    const [x, y, w, h] = SIGN, p = 6, mx = Math.floor(MX + .5), my = Math.floor(MY + .5), id = 'msArt' + (mini ? 'M' : 'F');
+    const L = Math.floor(mx + (x - p) * MS), T = Math.floor(my + (y - p) * MS), vx = (L - mx) / MS, vy = (T - my) / MS;
+    const W = Math.ceil(mx + (x + w + p) * MS) - L, H = Math.ceil(my + (y + h + p) * MS) - T;
+    const size = `viewBox="${vx} ${vy} ${W / MS} ${H / MS}" width="${W}" height="${H}"`;
+    return `<div class="msign" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px;transform-origin:${(x + w / 2 - vx) * MS}px ${(y + h - vy) * MS}px">`
+      + `<svg ${size} aria-hidden="true"><g id="${id}">${CP.marquee}</g></svg><svg class="msign-glow" ${size} aria-hidden="true"><use href="#${id}"/></svg></div>`;
+  }
   function machineHTML(mini){
     const view = CG.view, size = `viewBox="0 0 ${view[0]} ${view[1]}" width="${view[0] * MS}" height="${view[1] * MS}" style="left:${MX}px;top:${MY}px"`;
     let refl = '';
@@ -1669,10 +1709,10 @@
     }
     return `<div class="fc-rig">${refl}<svg class="mc" ${size} aria-hidden="true">
       <defs>${CP.defs}<linearGradient id="mcPit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a38" stop-opacity="0"/><stop offset="1" stop-color="#1e2a38" stop-opacity=".5"/></linearGradient></defs>
-      ${CP.back}${HOLE_SVG}<g clip-path="url(#mcGlass)"><g class="mrail">${CP.rail}</g></g><g class="mprize" clip-path="url(#mcBin)"></g><g class="msign">${CP.marquee}</g>
+      ${CP.back}${HOLE_SVG}<g clip-path="url(#mcGlass)"><g class="mrail">${CP.rail}</g></g><g class="mprize" clip-path="url(#mcBin)"></g>
       <g class="mballs" clip-path="url(#mcView)"><rect x="60" y="512" width="470" height="72" fill="url(#mcPit)"/>${[0, 1, 2, 3].map(z => `<g class="mrow" data-z="${z}"></g>`).join('')}
       <g class="mclaw"><g class="mrod"></g><g class="mcarriage">${CP.carriage}</g><g class="mhead">${CP.head}</g><g class="mheld"></g></g></g>
-      ${CP.chute}${CP.glass}<g class="mjoy">${CP.joystick}</g><g class="mbtn">${CP.button}</g>${LED_ART}</svg>${ledHTML()}</div>`;
+      ${CP.chute}${CP.glass}<g class="mjoy">${CP.joystick}</g><g class="mbtn">${CP.button}</g>${LED_ART}</svg>${signHTML(mini)}${ledHTML()}</div>`;
   }
 
   /* ---- the player: seen from behind, jointed at the shoulders and elbows, in a new outfit each game ---- */
@@ -1877,12 +1917,12 @@
     },
 
     build(list){
-      const X = GL.X, n = list.length;
+      const X = GL.X, n = list.length, sw = stage.clientWidth;   // (the stage's width, measured before the floor is replaced)
       this.sp = 1; this.fc = null;
       PK = rollPk(list);
       // as many columns of scaled-down lanes as it takes to show every line as large as the space allows
       // (in columns each row is a big name plus the line at 3/4 size, GL.C, so names read from a distance)
-      const cols = bestCols(n), compact = cols > 1, R = compact ? GL.C : { w: GL.W, h: GL.LH, nx: 0, k: 1 };
+      const cols = bestCols(n, sw), compact = cols > 1, R = compact ? GL.C : { w: GL.W, h: GL.LH, nx: 0, k: 1 };
       const colW = GL.W / cols, sc = colW / R.w, rows = Math.ceil(n / cols);
       const hs = compact ? Math.min(1, 2 / cols) : 1;   // the column labels shrink with the lanes past two columns
       // in columns, the showcase band runs across the top (the clock sits beside it)
@@ -1929,7 +1969,9 @@
       this.cam = { x: 0 }; this.zooming = false; this.show = null; this.showDone = false; this.pinned = null; this.compact = compact; this.cols = cols;
       const dividers = Array.from({ length: cols - 1 }, (_, c) => `<div class="gl-div" style="left:${(c + 1) * colW}px;top:${HEAD}px;height:${this.H - HEAD}px"></div>`).join('');
       stage.innerHTML = `<div class="gl-box" id="glBox" style="padding:${GL_PAD}px"><div class="gl-fit" id="glFit"><div class="gl${compact ? ' compact' : ''}" id="gl" style="height:${this.H}px">${head}${lanes}${dividers}${overhead}</div></div></div>`;
-      this.gl = $('#gl'); this.fit();
+      this.gl = $('#gl'); this.fit(sw);
+      // (if the new floor brought a scrollbar with it, the stage is a little narrower now: fitted again before it's drawn)
+      requestAnimationFrame(() => { if (this.gl && stage.clientWidth !== this.sw) this.fit(); });
       this.lanes = list.map((n, i) => {
         const root = $('#ln' + i), q = s => root.querySelector(s);
         const L = {
@@ -1937,7 +1979,7 @@
           light: q('.ln-light'), door: q('.ln-door'), tally: q('.ln-tally'), board: q('.ln-board b'), pop: q('.ln-pop'),
           workers: [...root.querySelectorAll('.worker')],
           x: X.tray, y: GL.TRAY, rot: rand(-6, 6), attempt: 1, grade: null, beltOff: 0, count: 0,
-          mod: 0, insp: 1,
+          mod: 0, insp: 1, art: pkArt(i, 21),
           loupe: { el: q('.loupe'), ax: 9.4, ay: 9.4, rx: X.inspect + 46, ry: 62 },
           stamp: { el: q('.stamp'), ax: 8, ay: 24, rx: X.grade + 46, ry: 76 }
         };
@@ -1954,6 +1996,7 @@
         this.gl.addEventListener('click', e => {
           const r = e.target.closest('.ln-row'); if (!r || this.showDone || !this.compact) return;
           const L = this.lanes[+r.id.slice(2)]; if (!L) return;
+          floorKey = '';   // (the floor isn't as it was built any more, so Start builds it afresh)
           if (this.pinned === L) { this.pin(null); this.nextShow(); }
           else { this.pin(L); if (this.show?.L !== L) this.showLane(L); }
         });
@@ -1997,9 +2040,11 @@
         });
       });
     },
-    fit(){
-      const g = $('#glFit'); if (g && this.gl && g.contains(this.gl) && !this.zooming) fitScene(g, this.gl, GL.W, this.H, this.cam.x, GL_PAD);
-      const f = $('#fcFit'); if (f && this.fc && f.contains(this.fc)) fitScene(f, this.fc, FC.W, FC.H);
+    // (w: the stage's width, when it's known. The floor's frame has no border; the close-up's has 1px)
+    fit(w = stage.clientWidth){
+      this.sw = w;
+      const g = $('#glFit'); if (g && this.gl && g.contains(this.gl) && !this.zooming) fitScene(g, this.gl, GL.W, this.H, this.cam.x, GL_PAD, w, 0);
+      const f = $('#fcFit'); if (f && this.fc && f.contains(this.fc)) fitScene(f, this.fc, FC.W, FC.H, 0, 0, w, 2);
     },
 
     /* ---- grading lines ---- */
@@ -2011,9 +2056,9 @@
     },
     popText(L, text, gold){
       const p = L.pop;
-      p.textContent = text; p.className = 'ln-pop' + (gold ? ' gold' : '');
+      // (b: every other pop uses the twin animation, so it restarts without making the page lay itself out)
+      p.textContent = text; p.className = 'ln-pop go' + (gold ? ' gold' : '') + ((p.b = !p.b) ? ' b' : '');
       p.style.transform = `translate(${GL.X.qc}px,-2px) translateX(-50%)`;
-      void p.offsetWidth; p.classList.add('go');
     },
     async move(L, x1){
       const x0 = L.x, d = x1 - x0, b0 = L.beltOff;
@@ -2104,7 +2149,8 @@
       L.light.className = 'ln-light';
       L.grade = null; L.attempt++;
       L.board.textContent = '—'; L.board.className = '';
-      L.el.querySelector('.lc-card').innerHTML = pkArt(L.i, 21);
+      const art = pkArt(L.i, 21);   // (a lane's cards all show its player's character: only redrawn if that changed)
+      if (L.art !== art) { L.el.querySelector('.lc-card').innerHTML = art; L.art = art; }
       L.x = GL.X.tray; L.rot = rand(-6, 6);
       return this.tw(220, k => { L.y = GL.TRAY - 10 + 10 * k; L.el.style.opacity = k; this.place(L); });
     },
@@ -2140,7 +2186,7 @@
       L.count++; this.total++;
       this.laneSfx(L, 'pop');
       L.tally.textContent = L.count;
-      L.tally.classList.remove('bump'); void L.tally.offsetWidth; L.tally.classList.add('bump');
+      { const c = L.tally.classList, b = c.contains('bump'); c.toggle('bump', !b); c.toggle('bump2', b); }   // (twin animations: each restarts the bump)
       L.row.classList.add('win');
       // a fresh card waits in the tray for the next submission
       await this.nextCard(L);
@@ -2148,7 +2194,7 @@
     },
     flashRow(L, ok){
       const box = this.show?.L === L && $('#glShow');   // the showcase flashes with its row
-      for (const el of box ? [L.row, box] : [L.row]) { const c = el.classList; c.remove('qc-ok', 'qc-bad'); void el.offsetWidth; c.add(ok ? 'qc-ok' : 'qc-bad'); }
+      for (const el of box ? [L.row, box] : [L.row]) { const c = el.classList; c.remove('qc-ok', 'qc-bad'); c.toggle('qc2'); c.add(ok ? 'qc-ok' : 'qc-bad'); }
     },
     out(L){
       L.out = true;
@@ -2166,7 +2212,7 @@
       if (!L) return;
       this.show.copy.setAttribute('style', `left:${P.x}px;top:${P.y}px;transform:scale(${P.k});transform-origin:0 0`);
       box.appendChild(this.show.copy);
-      box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+      { const c = box.classList, s = c.contains('swap'); c.toggle('swap', !s); c.toggle('swap2', s); }   // (twin animations: each restarts the fade)
     },
     // a copy of an element that keeps itself in step: every change to the original (styles, classes, text, added and
     // removed pieces) is repeated on the copy. The original's own position (its style) isn't copied
@@ -2366,8 +2412,9 @@
       this.setIris(rig, 1);
       // the picture, at twice the detail it has on screen once landed (within reason)
       const w = CG.view[0] * MS, h = CG.view[1] * MS, cx = HOLE.x * MS, cy = HOLE.y * MS, R = HOLE.r * MS + 1.5;
-      const px = Math.min(2 * S1 * fitK(stage.clientWidth, GL.W, this.H, GL_PAD) * (devicePixelRatio || 1), 4096 / h);
+      const px = Math.min(2 * S1 * fitK(this.sw ?? stage.clientWidth, GL.W, this.H, GL_PAD) * (devicePixelRatio || 1), 4096 / h);
       const c = svg.cloneNode(true); c.setAttribute('width', w * px); c.setAttribute('height', h * px); c.removeAttribute('style');
+      c.querySelector('.mballs').insertAdjacentHTML('beforebegin', `<g>${CP.marquee}</g>`);   // (the live machine's sign is a layer of its own)
       const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: 'image/svg+xml' }));
       const img = new Image(); img.src = url;
       // (drawn out to pixels now, while the floor dims, rather than on the first frame of the move)
@@ -2446,7 +2493,8 @@
           this.place(tok);
         });
         t.remove();
-        sign.classList.remove('pulse'); void sign.getBoundingClientRect(); sign.classList.add('pulse'); audio.sfx('plink');
+        { const c = sign.classList, p = c.contains('pulse'); c.toggle('pulse', !p); c.toggle('pulse2', p); }   // (twin animations: each restarts the pulse)
+        audio.sfx('plink');
         // its ball comes out of the hole, small at first as it comes forward out of the wall, and arcs down onto the heap
         const b = this.pile.find(o => o.k === k), el = mini.querySelector(`[data-i="${b.i}"]`);
         const sx = HOLE.x + rand(-.3, .3) * HOLE.r, sy = HOLE.y + rand(-.3, .3) * HOLE.r, A = rand(25, 70), r0 = b.r - rand(200, 400);
@@ -2460,7 +2508,7 @@
     // the floor goes fully dark and the machine grows until it fills the frame exactly like the close-up
     async zoomIn(){
       audio.sfx('whoosh');
-      const g = $('#glFit'), gl = this.gl, T = this.tr, w = stage.clientWidth;
+      const g = $('#glFit'), gl = this.gl, T = this.tr, w = this.sw ?? stage.clientWidth;
       const k0 = fitK(w, GL.W, this.H, GL_PAD), kf = fitK(w, FC.W, FC.H), box = $('#glBox');
       const s0 = k0, s1 = kf / T.ms, x0 = this.cam.x, x1 = T.MX0, y1 = T.MY0;
       const w0 = GL.W * k0, w1 = FC.W * kf, h0 = this.H * k0, h1 = FC.H * kf - 2;
@@ -2480,7 +2528,7 @@
     async switchToClaw(){
       audio.drop();
       const g = $('#glFit'), f = $('#fcFit');
-      f.style.transition = 'opacity .35s'; void f.offsetWidth; f.style.opacity = '1';
+      f.style.transition = 'opacity .35s'; f.style.opacity = '1';   // (a change and its new transition together: it fades)
       await wait(370);
       g.parentElement.remove(); this.gl = null; this.zooming = false;
       Object.assign(f.style, { position: '', left: '', right: '', top: '', bottom: '', transition: '', pointerEvents: '' });
@@ -2491,6 +2539,7 @@
     // over the floor, so it can appear later without a stutter
     prepFinale(){
       if (this.fc) return;
+      const w = stage.clientWidth; fitBox();   // (measured before the scene goes in, so fitting it needn't lay the page out again)
       stage.insertAdjacentHTML('beforeend', `<div class="fc-fit" id="fcFit"><div class="fc" id="fc">
         <div class="fc-floor"></div>
         ${machineHTML(false)}
@@ -2501,17 +2550,12 @@
         <div class="fc-flash" id="fcFlash"></div>
       </div></div>`);
       Object.assign($('#fcFit').style, { position: 'absolute', left: '0', right: '0', top: '0', bottom: '0', marginBlock: 'auto', opacity: '.001', pointerEvents: 'none', willChange: 'opacity' });
-      this.fc = $('#fc'); this.rig = this.fc.querySelector('.fc-rig'); this.fit();
+      this.fc = $('#fc'); this.rig = this.fc.querySelector('.fc-rig'); this.fit(w);
       setChar(window.__player || (Math.random() < PRATIK_CHANCE ? 'pratik' : 'kid'));   // who plays this game (__player: for testing)
       this.rig.insertAdjacentHTML('beforeend', playerHTML());   // the player stands in the machine's own coordinates
       const [tx, ty, bx, by] = CH.talk, head = project(BPL.x + tx * BPL.s, BPL.y + ty * BPL.s);   // over his head, for the speech bubble
-      const bub = $('#fcBubble'), fr = this.fc.getBoundingClientRect();
-      Object.assign(bub.style, { left: (head.x + bx) + 'px', top: (head.y + by) + 'px' });
-      if (CH !== CHARS.pratik && fr.height) {
-        // the kid's hair changes with his look, so the bubble's tail sits just above the top of whatever hair he has
-        const hr = this.rig.querySelector('svg.pl .headg').getBoundingClientRect(), hairTop = (hr.top - fr.top) / (fr.height / FC.H);
-        Object.assign(bub.style, { top: 'auto', bottom: (FC.H - hairTop + 10) + 'px' });
-      }
+      Object.assign($('#fcBubble').style, { left: (head.x + bx) + 'px', top: (head.y + by) + 'px' });
+      this.hairFit = CH !== CHARS.pratik;   // (the kid's bubble then moves to just above his hair, once he's drawn: fitBubble)
       Object.assign(this, { bubbleEl: $('#fcBubble'), dim: $('#fcDim'), rays: $('#fcRays'), nameEl: $('#fcName'), flash: $('#fcFlash') });
       this.S = { dx: 0, cz: 3, drop: 0, close: 0, tilt: 0, press: 0, held: null, face: '', lean: 0 };
       this.render();
@@ -2519,13 +2563,22 @@
     // (from the Start button: built, then wait until it's drawn before the countdown shows. The drawing lands a moment
     // after the build, so: at least 0.4s, then until frames come quickly again, 2s at most)
     async preload(){
+      await new Promise(r => requestAnimationFrame(() => setTimeout(r)));   // (the floor is drawn first: two short stalls, not one long one)
       this.prepFinale();
       const t0 = performance.now();
       await new Promise(done => {
         let last = t0, quick = 0;
-        const f = t => { quick = t - last < 34 ? quick + 1 : 0; last = t; if ((t - t0 > 400 && quick >= 3) || t - t0 > 2000) done(); else requestAnimationFrame(f); };
+        const f = t => { quick = t - last < 34 ? quick + 1 : 0; last = t; if ((t - t0 > 400 && quick >= 3) || t - t0 > 2000) { this.fitBubble(); done(); } else requestAnimationFrame(f); };
         requestAnimationFrame(f);
       });
+    },
+    // the kid's hair changes with his look, so the bubble's tail sits just above the top of whatever hair he has. Measured
+    // once he's been drawn (measuring as he went in made the page lay itself out again there and then)
+    fitBubble(){
+      const fr = this.hairFit && this.fc?.getBoundingClientRect(); if (!fr?.height) return;
+      this.hairFit = false;
+      const hr = this.rig.querySelector('svg.pl .headg').getBoundingClientRect(), hairTop = (hr.top - fr.top) / (fr.height / FC.H);
+      Object.assign(this.bubbleEl.style, { top: 'auto', bottom: (FC.H - hairTop + 10) + 'px' });
     },
     // then, as grading closes, what depends on it: the podium places, the odds list and the balls
     buildFinale(owners, W){
@@ -2534,7 +2587,7 @@
         ${Array.from({ length: W }, (_, i) => `<div class="fc-place" id="fp${i}" style="top:${34 + i * 70}px"><em>${ordinal(i + 1)}</em><span class="av"></span><span class="who"><b>?</b><span>Waiting</span></span></div>`).join('')}
         <div class="fc-odds"><ol>${owners.slice().sort((a, b) => b.count - a.count).slice(0, owners.length > 12 ? 11 : 12).map(L =>
           `<li id="fo${L.i}"><em class="pke">${pkIcon(L.i, 18)}</em><b>${esc(L.n)}</b><i>×${L.count}</i><span></span></li>`).join('')}${owners.length > 12 ? `<li class="more">+${owners.length - 11} more</li>` : ''}</ol></div>`);
-      this.fit();
+      this.fit(this.sw);
       this.renderRows(this.rig);
       this.hit = HIT0; this.last = null;
       startLeds(this.rig);
@@ -2545,43 +2598,59 @@
     ballEl(b){ return this.rig.querySelector(`.mballs [data-i="${b.i}"]`); },
     // a tween that redraws the claw and the player every frame
     twr(ms, fn, ease){ return this.tw(ms, k => { fn(k); this.render(); }, ease); },
+    // the claw's and the player's moving parts, found once per scene rather than every frame
+    parts(){
+      const P = this._parts;
+      if (P?.rig === this.rig && P.pl?.isConnected) return P;
+      const r = this.rig, q = c => r.querySelector('.' + c), pl = r.querySelector('svg.pl'), p = s => pl?.querySelector(s);
+      return this._parts = { rig: r, rod: q('mrod'), carriage: q('mcarriage'), rail: q('mrail'), claw: q('mclaw'), head: q('mhead'),
+        prongL: r.querySelector('#clawProngL'), prongR: r.querySelector('#clawProngR'), prongM: r.querySelector('#clawProngM'),
+        joy: q('mjoy'), btn: q('mbtn'), pl, leans: pl ? [...pl.querySelectorAll('.lean')] : [],
+        thigh: p('.thigh-l'), calf: p('.calf-l'), headg: p('.headg'), armL: p('.arm-l'), armR: p('.arm-r'), pose: null };
+    },
     render(){
-      const S = this.S, q = c => this.q(c);
-      const rodLen = CG.rod[2] - CG.rod[1] + S.drop, [rx, ry] = CG.rod, rod = q('mrod');
+      // (a value is only written when it changes)
+      const S = this.S, P = this.parts(), set = (el, v, a = 'transform') => { if (el['_' + a] !== v) { el['_' + a] = v; el.setAttribute(a, v); } };
+      const rodLen = CG.rod[2] - CG.rod[1] + S.drop, [rx, ry] = CG.rod, rod = P.rod;
       if (!rod.firstChild) rod.innerHTML = `<g><rect x="${rx}" y="${ry}" width="10.4" fill="#2b303b"/><rect x="${rx + 1.8}" y="${ry}" width="6.8" fill="#9db5bb"/><rect x="${rx + 4.2}" y="${ry}" width="2.6" fill="#d1e4ea"/></g>`;
-      rod.firstChild.setAttribute('transform', `translate(${S.dx} 0)`);
-      for (const r of rod.firstChild.children) r.setAttribute('height', rodLen);
-      q('mcarriage').setAttribute('transform', `translate(${S.dx} 0)`);
+      set(rod.firstChild, `translate(${S.dx} 0)`);
+      for (const r of rod.firstChild.children) set(r, rodLen, 'height');
+      set(P.carriage, `translate(${S.dx} 0)`);
       // the rail runs wall to wall at any depth; the claw shrinks about its own centre and drifts left with depth
       const p = persp(S.cz), drift = -DRIFT * depthOf(S.cz), cx = CG.clawHome[0] + S.dx;
-      q('mrail').setAttribute('transform', `matrix(1 0 0 ${p} ${drift} ${VP.y * (1 - p)})`);
-      q('mclaw').setAttribute('transform', `translate(${drift + cx * (1 - p)} ${VP.y * (1 - p)}) scale(${p})`);
-      q('mhead').setAttribute('transform', `translate(${S.dx} ${S.drop})`);
-      this.rig.querySelector('#clawProngL').setAttribute('transform', `rotate(${-S.close} ${CG.pivotL[0]} ${CG.pivotL[1]})`);
-      this.rig.querySelector('#clawProngR').setAttribute('transform', `rotate(${S.close} ${CG.pivotR[0]} ${CG.pivotR[1]})`);
+      set(P.rail, `matrix(1 0 0 ${p} ${drift} ${VP.y * (1 - p)})`);
+      set(P.claw, `translate(${drift + cx * (1 - p)} ${VP.y * (1 - p)}) scale(${p})`);
+      set(P.head, `translate(${S.dx} ${S.drop})`);
+      set(P.prongL, `rotate(${-S.close} ${CG.pivotL[0]} ${CG.pivotL[1]})`);
+      set(P.prongR, `rotate(${S.close} ${CG.pivotR[0]} ${CG.pivotR[1]})`);
       // the middle prong points at us, so it looks a little short (95%); opening, it swings out toward us and looks shorter still (75%)
       const midK = .95 - .2 * Math.max(0, Math.min(1, S.close / OPEN)), mt = CG.midTop;
-      this.rig.querySelector('#clawProngM').setAttribute('transform', `translate(0 ${mt}) scale(1 ${midK.toFixed(3)}) translate(0 ${-mt})`);
+      set(P.prongM, `translate(0 ${mt}) scale(1 ${midK.toFixed(3)}) translate(0 ${-mt})`);
       if (S.held) putBall(S.held.el, S.held.x, S.held.y, S.held.r, S.held.s);
       const [jx, jy] = CG.joy;
-      q('mjoy').setAttribute('transform', `rotate(${S.tilt} ${jx} ${jy})`);
-      q('mbtn').setAttribute('transform', `translate(0 ${S.press * 2.5})`);
-      const pl = this.rig.querySelector('svg.pl'); if (!pl) return;
-      const t = S.tilt * Math.PI / 180, knob = toRig(jx + Math.sin(t) * KNOB, jy - Math.cos(t) * KNOB - 4), btn = toRig(CG.button[0], CG.button[1] - 6 + S.press * 2.5);
-      // a lean turns everything above his hips; the hands are aimed in the leaning body's own frame, so they stay put
-      const [lx, ly] = LEAN_AT, la = -S.lean * Math.PI / 180, f = S.lean / LEAN, [hlx, hly] = HIP_L, [klx, kly] = KNEE_L;
-      const unlean = v => ({ x: lx + (v.x - lx) * Math.cos(la) - (v.y - ly) * Math.sin(la), y: ly + (v.x - lx) * Math.sin(la) + (v.y - ly) * Math.cos(la) });
-      for (const g of pl.querySelectorAll('.lean')) g.setAttribute('transform', S.lean ? `rotate(${S.lean.toFixed(2)} ${lx} ${ly})` : '');
-      pl.querySelector('.thigh-l').setAttribute('transform', f ? `rotate(${(3 * f).toFixed(3)} ${hlx} ${hly})` : '');
-      pl.querySelector('.calf-l').setAttribute('transform', f ? `rotate(${(3 * f).toFixed(3)} ${hlx} ${hly}) rotate(${(-6 * f).toFixed(3)} ${klx} ${kly})` : '');
-      pl.querySelector('.headg').style.transform = f ? `rotate(${(-10 * f).toFixed(2)}deg) translateY(${(6 * f).toFixed(2)}px)` : '';
-      // left hand on the joystick; right hand just above the button, mostly behind his body (its sleeve swings back in a lean)
-      poseArm(pl.querySelector('.arm-l'), PJ.joints.L, unlean(toBox(knob.x, knob.y)), 1, CH.dz, null, -3 * f);
-      poseArm(pl.querySelector('.arm-r'), PJ.joints.R, unlean(toBox(btn.x + 10, btn.y - 7)), 1, CH.dz, -12 + S.press * 10);
-      if (S.lean) { const fs = pl.querySelector('.arm-r .fs'), [sx, sy] = PJ.joints.R.S; fs.setAttribute('transform', `rotate(${(-S.lean).toFixed(2)} ${sx} ${sy}) ${fs.getAttribute('transform')}`); }
-      // a nod for a win
-      const hg = pl.querySelector('.headg');
-      if ((hg.dataset.face || '') !== S.face) { hg.dataset.face = S.face; hg.classList.remove('yes'); if (S.face === 'happy') { hg.getBBox(); hg.classList.add('yes'); } }
+      set(P.joy, `rotate(${S.tilt} ${jx} ${jy})`);
+      set(P.btn, `translate(0 ${S.press * 2.5})`);
+      const pl = P.pl; if (!pl) return;
+      // his pose follows the joystick, the button and his lean, so it's only worked out again when one of those moves
+      const pose = `${S.tilt} ${S.press} ${S.lean}`;
+      if (P.pose !== pose) {
+        P.pose = pose;
+        const t = S.tilt * Math.PI / 180, knob = toRig(jx + Math.sin(t) * KNOB, jy - Math.cos(t) * KNOB - 4), btn = toRig(CG.button[0], CG.button[1] - 6 + S.press * 2.5);
+        // a lean turns everything above his hips; the hands are aimed in the leaning body's own frame, so they stay put
+        const [lx, ly] = LEAN_AT, la = -S.lean * Math.PI / 180, f = S.lean / LEAN, [hlx, hly] = HIP_L, [klx, kly] = KNEE_L;
+        const unlean = v => ({ x: lx + (v.x - lx) * Math.cos(la) - (v.y - ly) * Math.sin(la), y: ly + (v.x - lx) * Math.sin(la) + (v.y - ly) * Math.cos(la) });
+        for (const g of P.leans) g.setAttribute('transform', S.lean ? `rotate(${S.lean.toFixed(2)} ${lx} ${ly})` : '');
+        P.thigh.setAttribute('transform', f ? `rotate(${(3 * f).toFixed(3)} ${hlx} ${hly})` : '');
+        P.calf.setAttribute('transform', f ? `rotate(${(3 * f).toFixed(3)} ${hlx} ${hly}) rotate(${(-6 * f).toFixed(3)} ${klx} ${kly})` : '');
+        P.headg.style.transform = f ? `rotate(${(-10 * f).toFixed(2)}deg) translateY(${(6 * f).toFixed(2)}px)` : '';
+        // left hand on the joystick; right hand just above the button, mostly behind his body (its sleeve swings back in a lean)
+        poseArm(P.armL, PJ.joints.L, unlean(toBox(knob.x, knob.y)), 1, CH.dz, null, -3 * f);
+        poseArm(P.armR, PJ.joints.R, unlean(toBox(btn.x + 10, btn.y - 7)), 1, CH.dz, -12 + S.press * 10);
+        if (S.lean) { const fs = P.armR.querySelector('.fs'), [sx, sy] = PJ.joints.R.S; fs.setAttribute('transform', `rotate(${(-S.lean).toFixed(2)} ${sx} ${sy}) ${fs.getAttribute('transform')}`); }
+      }
+      // a nod for a win (every other one uses the twin animation, so it restarts without measuring anything)
+      const hg = P.headg;
+      if ((hg.dataset.face || '') !== S.face) { hg.dataset.face = S.face; hg.classList.remove('yes', 'yes2'); if (S.face === 'happy') hg.classList.add((hg.nod = !hg.nod) ? 'yes' : 'yes2'); }
     },
     // odds for the prize being played: your balls in play / all balls in play
     updateOdds(){
@@ -2594,6 +2663,7 @@
       }
     },
     bubble(text, win, ms = 1100){
+      this.fitBubble();
       const b = this.bubbleEl;
       b.textContent = text; b.className = 'fc-bubble show' + (win ? ' win' : '');
       clearTimeout(this.bubbleT);
@@ -2797,7 +2867,7 @@
       leg.querySelector('.calf-r').setAttribute('transform', `translate(${kx} ${ky}) rotate(${cr}) scale(${cx} ${cy}) translate(${-kx} ${-ky})`);
     },
     shakeMachine(){
-      const parts = [...this.rig.querySelectorAll('svg.mc, svg.mcr, .led-marquee')];
+      const parts = [...this.rig.querySelectorAll('svg.mc, svg.mcr, .msign, .led-marquee')];
       return this.tw(480, u => {
         const a = 2 * (1 - u);
         for (const e of parts) e.style.translate = `${(Math.sin(u * 48) * a).toFixed(2)}px ${(Math.cos(u * 63) * a * .35).toFixed(2)}px`;
@@ -2903,9 +2973,13 @@
 
   const MODES = { grade: gradeMode };
 
+  // what the floor on show was built for (cleared once a game is played on it), so Start can keep it as it is
+  let floorKey = '';
+  const floorFor = list => JSON.stringify([list, mode, gameLen, winnersN, stage.clientWidth, innerWidth, innerHeight, stageCard.classList.contains('is-fs')]);
   function build(){
     const list = entrants().slice(0, MAX_PLAYERS);
     const m = MODES[mode];
+    floorKey = floorFor(list);
     document.querySelectorAll('.mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
     m.build(list.length ? list : ['Add names']);
     const n = Math.max(2, Math.min(12, list.length)), est = Math.round(m.estimate ? m.estimate(n) : gameLen);
@@ -2980,7 +3054,8 @@
     if (list.length < 2) { say('Add at least two names to race.', true); namesEl.focus(); return; }
     running = true; setUI();
     audio.init(); audio.musicOn();
-    build();
+    if (floorKey !== floorFor(list)) build();   // (unless the floor on show was built for just this game and not yet played on)
+    floorKey = '';
     MODES[mode].revealMoods?.();
     await MODES[mode].preload?.();   // the claw machine scene is built and drawn now (hidden), so it appears smoothly later
     $('#stage').scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
@@ -3032,7 +3107,7 @@
     pod.innerHTML = podium.slice(1).map((n, i) => `<li><span>${ordinal(i + 2)}</span><b>${res.pk ? pkIcon(res.pk[i + 1], 20) : ''}${esc(n)}</b></li>`).join('');
     pod.hidden = podium.length < 2;
     $('#winner').hidden = false;
-    $('#again').focus();
+    $('#again').focus({ preventScroll: true });   // (the card is fixed in view: no scroll to work out)
     confetti();
   }
   function hideWinner(){ $('#winner').hidden = true; }
